@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Roblux Gamer</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron&display=swap');
+
+body {
+  margin:0;
+  font-family:'Orbitron',sans-serif;
+  color:white;
+  background:black;
+  overflow-x:hidden;
+}
+
+canvas {
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:-1;
+}
+
+header {
+  text-align:center;
+  padding:20px;
+  font-size:32px;
+  color:#00ffcc;
+  text-shadow:0 0 15px #00ffcc;
+}
+
+section {
+  max-width:1000px;
+  margin:auto;
+  padding:20px;
+}
+
+h2 {
+  color:#00ff99;
+  text-shadow:0 0 10px #00ff99;
+  text-align:center;
+}
+
+.box {
+  background:#111;
+  border-radius:15px;
+  padding:20px;
+  box-shadow:0 0 20px #00ff99;
+  margin-bottom:20px;
+  transition: all 0.5s ease;
+}
+
+button {
+  background:#00ff99;
+  border:none;
+  padding:12px 25px;
+  border-radius:20px;
+  cursor:pointer;
+  box-shadow:0 0 15px #00ff99;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+input {
+  padding:10px;
+  border-radius:10px;
+  border:none;
+  width:80%;
+  margin:5px;
+}
+
+footer {
+  text-align:center;
+  padding:10px;
+  box-shadow:0 0 15px #00ff99;
+}
+
+/* === VIP === */
+#vipSection {
+  background: linear-gradient(45deg, #222, #111);
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 0 20px #ffaa00, 0 0 40px #ffdd00, 0 0 60px #ffd700 inset;
+  position: relative;
+  transition: all 0.5s ease;
+}
+
+#vipSelo {
+  margin-top: 15px;
+  font-size: 28px;
+  font-weight: bold;
+  color: gold;
+  text-shadow: 0 0 10px gold, 0 0 20px orange, 0 0 30px yellow;
+  animation: piscar 1s infinite;
+}
+
+@keyframes piscar {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.1); }
+}
+
+#vipSection.vipAtivo {
+  border: 3px solid gold;
+  box-shadow: 0 0 30px gold, 0 0 50px yellow, 0 0 70px orange inset;
+}
+
+#vipSection p {
+  font-size: 18px;
+}
+#vipSection button {
+  display: none; /* botão manual removido pois VIP é automático */
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<header>🎮 ROBLUX GAMER</header>
+
+<!-- VIP NO TOPO -->
+<section class="box" id="vipSection">
+  <h2>👑 VIP</h2>
+  <center>
+    <p id="vipMsg">Você ainda não é VIP.</p>
+    <div id="vipSelo" style="display:none;">✨ VIP ✨</div>
+  </center>
+</section>
+
+<!-- LOGIN -->
+<section class="box">
+<h2>🔐 Login</h2>
+<center>
+<input placeholder="Usuário"><br>
+<input type="password" placeholder="Senha"><br><br>
+<button onclick="alert('Login fake 😅')">Entrar</button>
+</center>
+</section>
+
+<!-- PIX -->
+<section class="box">
+<h2>💰 Pix</h2>
+<center>
+<p>Chave Pix:</p>
+<p id="pix">51981033394</p>
+<button onclick="copiarPix()">Copiar Pix</button>
+<p id="msg"></p>
+</center>
+</section>
+
+<!-- CONTADOR -->
+<section class="box">
+<h2>📈 Contador de Doações</h2>
+<center>
+<p>Total arrecadado: R$ <span id="total">0</span></p>
+<button onclick="doar()">Simular Doação</button>
+<p id="vipStatus"></p>
+</center>
+</section>
+
+<!-- QR CODE -->
+<section class="box">
+<h2>📷 QR Code</h2>
+<center>
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=PIXFAKE123">
+</center>
+</section>
+
+<!-- MODO CLARO / ESCURO -->
+<section class="box">
+<h2>🌗 Modo Claro / Escuro</h2>
+<center>
+<button onclick="toggleModo()">Trocar modo</button>
+</center>
+</section>
+
+<footer>© 2026 - Roblux Gamer</footer>
+
+<script>
+/* === PIX === */
+function copiarPix(){
+  navigator.clipboard.writeText(document.getElementById("pix").innerText);
+  document.getElementById("msg").innerText="Pix copiado (fake)";
+}
+
+/* === DOAÇÕES E VIP AUTOMÁTICO === */
+let total = 0;
+let vipAtivo = false;
+const valorParaVIP = 20; // valor fictício necessário para liberar VIP
+
+function doar(){
+  total += 5; // cada clique simula R$5
+  document.getElementById("total").innerText = total;
+  
+  // liberação automática do VIP
+  if(total >= valorParaVIP && !vipAtivo){
+    ativarVIP();
+    document.getElementById("vipStatus").innerText = "🎉 VIP liberado automaticamente após a doação!";
+  }
+}
+
+/* === FUNÇÃO VIP === */
+function ativarVIP(){
+  if(!vipAtivo){
+    vipAtivo = true;
+    document.getElementById("vipMsg").innerHTML = "🎉 Parabéns! Você agora é VIP! 🎉";
+    document.getElementById("vipSelo").style.display = "block";
+    document.getElementById("vipSection").classList.add("vipAtivo");
+  }
+}
+
+/* === MODO CLARO / ESCURO === */
+function toggleModo(){
+  if(document.body.style.background=="white"){
+    document.body.style.background="black";
+    document.body.style.color="white";
+  } else {
+    document.body.style.background="white";
+    document.body.style.color="black";
+  }
+}
+
+/* === PARTÍCULAS === */
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+for(let i=0;i<100;i++){
+  particles.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*3+1,
+    dx:Math.random()*2-1,
+    dy:Math.random()*2-1
+  });
+}
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="#00ff99";
+  particles.forEach(p=>{
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fill();
+    p.x+=p.dx;
+    p.y+=p.dy;
+    if(p.x<0||p.x>canvas.width) p.dx*=-1;
+    if(p.y<0||p.y>canvas.height) p.dy*=-1;
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
